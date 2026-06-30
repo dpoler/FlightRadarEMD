@@ -1,0 +1,36 @@
+name: FlightRadarEMD
+options:
+  bundleIdPrefix: us.poler
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  indentWidth: 4
+  tabWidth: 4
+  defaultConfig: Debug
+
+targets:
+  FlightRadarEMD:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: .
+        excludes:
+          - "*.md"
+          - "project.yml"
+          - "*.xcodeproj/**"
+          - ".git/**"
+          - "memory/**"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: us.poler.FlightRadarEMD
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: FlightRadarEMD
+        INFOPLIST_KEY_NSHumanReadableDescription: "Live flight radar powered by OpenSky Network"
+        INFOPLIST_KEY_NSLocationUsageDescription: "Used to center the radar on your current position"
+        CODE_SIGN_ENTITLEMENTS: FlightRadarEMD.entitlements
+        ENABLE_PREVIEWS: YES
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
